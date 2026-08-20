@@ -83,5 +83,7 @@ func (a Vec) Dot(b Vec) float64 {
 
 // Copy returns an independent copy of the vector.
 func (a Vec) Copy() Vec {
-	return copyAlias(a)
+	out := make(Vec, len(a))
+	copy(out, a)
+	return out
 }
